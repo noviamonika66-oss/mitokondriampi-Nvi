@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Media Pembelajaran Mitokondria - Fase F</title>
+    <!-- Tailwind CSS untuk tata letak modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        bio: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            950: '#022c22',
+                        },
+                        darkblue: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar untuk panel kiri agar estetik */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 1);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(203, 213, 225, 1);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 1);
+        }
+        
+        /* Animasi transisi konten */
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-darkblue-950 text-slate-100 min-h-screen flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-x-hidden">
+
+    <!-- Kanvas Utama (Maksimum 1440px lebar, dikunci ke aspek 16:9 pada layar besar) -->
+    <div class="w-full max-w-[1440px] aspect-[16/9] bg-darkblue-900 rounded-3xl shadow-2xl border border-slate-800 overflow-hidden flex flex-col md:flex-row relative">
+        
+        <!-- PANEL KIRI (50%): Navigasi, Materi, dan Kuis -->
+        <div class="w-full md:w-1/2 h-full flex flex-col bg-slate-900 border-r border-slate-800">
+            
+            <!-- Header Identitas & Penyusun -->
+            <div class="p-6 bg-gradient-to-r from-darkblue-950 to-slate-900 border-b border-slate-800 shrink-0">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-bio-500/10 flex items-center justify-center border border-bio-500/30">
+                            <i class="fa-solid fa-dna text-bio-500 text-xl animate-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-bio-500 tracking-wider uppercase">Fase F • Kelas XI SMA</span>
+                            <h1 class="text-xl font-display font-bold text-white leading-tight">Materi: Mitokondria</h1>
+                        </div>
+                    </div>
+                    <div class="text-right hidden sm:block">
+                        <span class="text-xs text-slate-400 block font-medium">Penyusun:</span>
+                        <span class="text-xs font-bold text-slate-200 block">Novia Monika Elva, S. Pd. Gr.</span>
+                        <span class="text-[10px] text-slate-400 block">SMA Negeri 3 Lebong</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Menu Navigasi -->
+            <div class="flex bg-slate-950/40 p-2 gap-1 border-b border-slate-800 shrink-0">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-bio-500 text-white shadow-lg shadow-bio-500/10">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Uraian Materi</span>
+                </button>
+                <button onclick="switchTab('kuis')" id="tab-kuis" class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Kuis Interaktif</span>
+                </button>
+            </div>
+
+            <!-- Area Konten Utama Panel Kiri -->
+            <div class="flex-1 overflow-y-auto p-6 custom-scrollbar bg-gradient-to-b from-slate-900 to-darkblue-950">
+                
+                <!-- KONTEN: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="fade-in space-y-6">
+                    <div class="border-b border-slate-800 pb-3">
+                        <h2 class="text-lg font-display font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-bio-500"></i> Tujuan Pembelajaran
+                        </h2>
+                        <p class="text-xs text-slate-400">Target kompetensi setelah mempelajari kanvas interaktif ini:</p>
+                    </div>
+
+                    <div class="grid gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 flex gap-4 hover:border-bio-500/30 transition-all">
+                            <div class="w-8 h-8 rounded-full bg-bio-500/10 flex items-center justify-center border border-bio-500/20 text-bio-500 font-bold shrink-0">1</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">Peserta didik mampu mengidentifikasi dan menyebutkan bagian-bagian utama struktur mitokondria pada visualisasi 3D.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 flex gap-4 hover:border-bio-500/30 transition-all">
+                            <div class="w-8 h-8 rounded-full bg-bio-500/10 flex items-center justify-center border border-bio-500/20 text-bio-500 font-bold shrink-0">2</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">Peserta didik mampu menganalisis kaitan fungsi spesifik setiap struktur mitokondria dengan proses respirasi sel.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 flex gap-4 hover:border-bio-500/30 transition-all">
+                            <div class="w-8 h-8 rounded-full bg-bio-500/10 flex items-center justify-center border border-bio-500/20 text-bio-500 font-bold shrink-0">3</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">Peserta didik mampu menjelaskan proses pembentukan energi berupa Adenosin Trifosfat (ATP) sebagai "The Powerhouse of the Cell".</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/40 border border-slate-800 flex gap-4 hover:border-bio-500/30 transition-all">
+                            <div class="w-8 h-8 rounded-full bg-bio-500/10 flex items-center justify-center border border-bio-500/20 text-bio-500 font-bold shrink-0">4</div>
+                            <p class="text-sm text-slate-300 leading-relaxed">Peserta didik dapat menganalisis hubungan kepadatan sebaran mitokondria dengan kebutuhan energi jaringan tertentu.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KONTEN: URAIAN MATERI -->
+                <div id="content-materi" class="fade-in space-y-6 hidden">
+                    <div class="border-b border-slate-800 pb-3">
+                        <h2 class="text-lg font-display font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-bio-500"></i> Uraian Materi
+                        </h2>
+                        <p class="text-xs text-slate-400">Pelajari konsep penting mitokondria secara mendalam di bawah ini:</p>
+                    </div>
+
+                    <!-- Materi Sub-Tab Switcher -->
+                    <div class="flex gap-2 p-1 bg-slate-950/60 rounded-xl border border-slate-800 shrink-0">
+                        <button onclick="switchSubMateri('pengertian')" id="sub-pengertian" class="flex-1 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-white transition-all">Pengenalan</button>
+                        <button onclick="switchSubMateri('struktur')" id="sub-struktur" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all">Struktur</button>
+                        <button onclick="switchSubMateri('proses')" id="sub-proses" class="flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all">Respirasi Sel</button>
+                    </div>
+
+                    <!-- Sub Materi 1: Pengenalan -->
+                    <div id="materi-pengertian" class="space-y-4 fade-in">
+                        <div class="p-4 rounded-2xl bg-bio-500/5 border border-bio-500/20 text-slate-300">
+                            <p class="text-sm leading-relaxed mb-3">
+                                <strong class="text-bio-500 font-display">Mitokondria</strong> adalah organel bermembran ganda yang bertindak sebagai pusat respirasi seluler pada organisme eukariotik. Organel ini memegang julukan legendaris <span class="text-white font-semibold">"The Powerhouse of the Cell"</span> (pembangkit energi sel).
+                            </p>
+                            <p class="text-sm leading-relaxed">
+                                Karena memiliki DNA sirkular mandiri (mtDNA) dan ribosom sendiri, mitokondria diklasifikasikan sebagai organel semi-otonom yang berkembang lewat jalur evolusi endosimbiosis purba.
+                            </p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-950/40 border border-slate-800">
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Mengapa Sel Membutuhkannya?</h4>
+                            <p class="text-xs text-slate-300 leading-relaxed">Semua aktivitas kehidupan selular membutuhkan asupan energi instan. Tanpa adanya mitokondria untuk melakukan pembakaran nutrisi secara aerobik menggunakan oksigen, sel tidak akan mendapatkan suplai energi yang memadai untuk proses hidupnya.</p>
+                        </div>
+                    </div>
+
+                    <!-- Sub Materi 2: Struktur -->
+                    <div id="materi-struktur" class="space-y-4 fade-in hidden">
+                        <p class="text-xs text-slate-400">Sentuh/klik bagian di bawah ini untuk melihat detailnya:</p>
+                        <div class="space-y-2">
+                            <!-- Bagian 1 -->
+                            <details class="group p-3 rounded-xl bg-slate-950/40 border border-slate-800 hover:border-bio-500/30 transition-all [&_summary::-webkit-details-marker]:hidden">
+                                <summary class="flex justify-between items-center font-bold text-sm text-slate-200 cursor-pointer">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-circle-info text-bio-500 text-xs"></i> 1. Membran Luar</span>
+                                    <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-500 text-xs"></i></span>
+                                </summary>
+                                <p class="text-xs text-slate-300 mt-2 leading-relaxed pl-6 border-l border-bio-500/30">
+                                    Bertekstur halus dan bertindak sebagai pembatas luar sel. Dilengkapi porin (protein integral) yang membuatnya mudah ditembus oleh molekul berukuran kecil.
+                                </p>
+                            </details>
+
+                            <!-- Bagian 2 -->
+                            <details class="group p-3 rounded-xl bg-slate-950/40 border border-slate-800 hover:border-bio-500/30 transition-all [&_summary::-webkit-details-marker]:hidden">
+                                <summary class="flex justify-between items-center font-bold text-sm text-slate-200 cursor-pointer">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-circle-info text-bio-500 text-xs"></i> 2. Membran Dalam & Krista</span>
+                                    <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-500 text-xs"></i></span>
+                                </summary>
+                                <p class="text-xs text-slate-300 mt-2 leading-relaxed pl-6 border-l border-bio-500/30">
+                                    Membran dalam melekuk-lekuk ke arah dalam membentuk lipatan yang disebut <strong class="text-white">Krista</strong>. Struktur krista berfungsi memperluas bidang permukaan, memaksimalkan sintesis rantai transpor elektron pembentuk ATP.
+                                </p>
+                            </details>
+
+                            <!-- Bagian 3 -->
+                            <details class="group p-3 rounded-xl bg-slate-950/40 border border-slate-800 hover:border-bio-500/30 transition-all [&_summary::-webkit-details-marker]:hidden">
+                                <summary class="flex justify-between items-center font-bold text-sm text-slate-200 cursor-pointer">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-circle-info text-bio-500 text-xs"></i> 3. Matriks Mitokondria</span>
+                                    <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-slate-500 text-xs"></i></span>
+                                </summary>
+                                <p class="text-xs text-slate-300 mt-2 leading-relaxed pl-6 border-l border-bio-500/30">
+                                    Cairan kental di rongga dalam yang kaya akan enzim metabolik. Di tempat ini berlangsung Siklus Krebs, Dekarboksilasi Oksidatif, serta tempat DNA mitokondria (mtDNA) dan ribosom terapung.
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Sub Materi 3: Proses Respirasi Sel -->
+                    <div id="materi-proses" class="space-y-4 fade-in hidden">
+                        <div class="relative pl-6 border-l-2 border-bio-500/40 space-y-6 text-sm">
+                            <!-- Langkah 1 -->
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-900 border-2 border-bio-500 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-bio-500"></div>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-xs uppercase tracking-wider mb-1">Glikolisis (Luar Mitokondria)</h4>
+                                <p class="text-xs text-slate-400">Pemecahan glukosa menjadi asam piruvat di dalam sitoplasma sel.</p>
+                            </div>
+                            <!-- Langkah 2 -->
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-900 border-2 border-bio-500 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-bio-500"></div>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-xs uppercase tracking-wider mb-1">Siklus Krebs & DO (Matriks)</h4>
+                                <p class="text-xs text-slate-400">Asam piruvat masuk ke matriks, menghasilkan NADH, FADH2, CO2, dan sedikit ATP.</p>
+                            </div>
+                            <!-- Langkah 3 -->
+                            <div class="relative">
+                                <div class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-900 border-2 border-bio-500 flex items-center justify-center">
+                                    <div class="w-1.5 h-1.5 rounded-full bg-bio-500"></div>
+                                </div>
+                                <h4 class="font-bold text-slate-200 text-xs uppercase tracking-wider mb-1">Transpor Elektron (Krista)</h4>
+                                <p class="text-xs text-slate-400">Transfer hidrogen menghasilkan aliran proton dan energi fosforilasi oksidatif guna memproduksi ATP dalam jumlah besar (~32-34 ATP).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KONTEN: KUIS INTERAKTIF -->
+                <div id="content-kuis" class="fade-in space-y-6 hidden">
+                    
+                    <!-- Area Tampilan Pertanyaan -->
+                    <div id="quiz-playable" class="space-y-4">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                            <div>
+                                <h2 class="text-lg font-display font-bold text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-gamepad text-bio-500"></i> Kuis Evaluasi
+                                </h2>
+                                <p class="text-xs text-slate-400">Uji pemahaman Anda melalui 5 butir soal di bawah:</p>
+                            </div>
+                            <span id="quiz-progress-text" class="text-xs font-bold bg-bio-500/10 text-bio-500 px-3 py-1.5 rounded-lg border border-bio-500/20">
+                                Soal 1 dari 5
+                            </span>
+                        </div>
+
+                        <!-- Progres Bar Visual -->
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-bio-500 h-full w-[20%] transition-all duration-300"></div>
+                        </div>
+
+                        <!-- Wadah Pertanyaan -->
+                        <div class="p-5 rounded-2xl bg-slate-950/50 border border-slate-800 min-h-[90px]">
+                            <p id="quiz-question" class="text-sm sm:text-base font-semibold leading-relaxed text-slate-100">
+                                Memuat soal...
+                            </p>
+                        </div>
+
+                        <!-- Daftar Opsi Jawaban (A-E) -->
+                        <div id="quiz-options" class="grid gap-2">
+                            <!-- Opsi akan dimasukkan secara dinamis menggunakan JS -->
+                        </div>
+
+                        <!-- Navigasi Kuis -->
+                        <div class="flex justify-between items-center pt-4 border-t border-slate-800">
+                            <button id="btn-prev" onclick="prevQuestion()" class="px-4 py-2 text-xs font-bold text-slate-400 hover:text-white transition-colors flex items-center gap-2 disabled:opacity-30 disabled:pointer-events-none">
+                                <i class="fa-solid fa-arrow-left"></i> Sebelumnya
+                            </button>
+                            <button id="btn-next" onclick="nextQuestion()" class="px-6 py-2.5 text-xs font-bold bg-bio-500 text-white hover:bg-bio-600 rounded-xl transition-all shadow-lg shadow-bio-500/10 flex items-center gap-2">
+                                <span>Lanjut</span> <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Area Tampilan Hasil / Skor Akhir -->
+                    <div id="quiz-result" class="hidden text-center py-6 space-y-6 fade-in">
+                        <div class="w-24 h-24 rounded-full bg-bio-500/10 border-2 border-bio-500 flex items-center justify-center mx-auto shadow-xl shadow-bio-500/5">
+                            <span id="score-display" class="text-3xl font-extrabold text-bio-500">0</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-display font-bold text-white">Luar Biasa! Evaluasi Selesai</h3>
+                            <p id="result-feedback" class="text-sm text-slate-400 max-w-xs mx-auto mt-1">Anda menyelesaikan kuis mitokondria dengan hasil yang sangat baik.</p>
+                        </div>
+
+                        <!-- Review Jawaban -->
+                        <div id="quiz-review" class="text-left space-y-3 max-h-[220px] overflow-y-auto custom-scrollbar p-3 rounded-2xl bg-slate-950/50 border border-slate-800">
+                            <!-- Review detail diletakkan oleh JS -->
+                        </div>
+
+                        <button onclick="restartQuiz()" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all flex items-center gap-2 mx-auto">
+                            <i class="fa-solid fa-rotate-right"></i> Ulangi Kuis
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer Hak Cipta -->
+            <div class="p-4 bg-slate-950 text-center text-[10px] text-slate-500 border-t border-slate-800 shrink-0">
+                &copy; 2026 Novia Monika Elva, S. Pd. Gr • SMAN 3 Lebong. All rights reserved.
+            </div>
+        </div>
+
+        <!-- PANEL KANAN (50%): Fitur Mitokondria 3D/AR (Iframe Integrasi) -->
+        <div class="w-full md:w-1/2 h-full bg-darkblue-950 relative flex flex-col justify-between">
+            <!-- Label Mengambang Atas Penunjuk Visualizer -->
+            <div class="absolute top-4 left-4 z-10 pointer-events-none flex items-center gap-2 bg-darkblue-950/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-700/50">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                <span class="text-[10px] font-bold text-slate-300 tracking-wider uppercase">Visualizer Interaktif 3D / AR</span>
+            </div>
+            
+            <!-- Iframe Assemblr World -->
+            <div class="w-full h-full flex-1 relative bg-slate-950">
+                <iframe 
+                    src="https://viewer.assemblrworld.com/Embed/-sW99UQTlKC2QvUWYmPp" 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowfullscreen
+                    class="w-full h-full border-0 absolute top-0 left-0"
+                    title="Model 3D Mitokondria">
+                </iframe>
+            </div>
+
+            <!-- Label Mengambang Bawah Panduan -->
+            <div class="absolute bottom-4 right-4 z-10 pointer-events-none bg-darkblue-950/80 backdrop-blur-md p-3 rounded-xl border border-slate-700/50 max-w-xs text-right">
+                <span class="text-[10px] font-bold text-bio-500 block">PETUNJUK</span>
+                <span class="text-[10px] text-slate-300 block leading-normal">Gunakan mouse/sentuhan di sisi kanan ini untuk memutar, memperbesar, dan mengeksplorasi organel mitokondria secara nyata.</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT APLIKASI -->
+    <script>
+        // Tab Switcher Utama
+        function switchTab(tabId) {
+            const tabs = ['tujuan', 'materi', 'kuis'];
+            tabs.forEach(t => {
+                const button = document.getElementById(`tab-${t}`);
+                const content = document.getElementById(`content-${t}`);
+                if (t === tabId) {
+                    button.className = "flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 bg-bio-500 text-white shadow-lg shadow-bio-500/10";
+                    content.classList.remove('hidden');
+                } else {
+                    button.className = "flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // Sub Materi Tab Switcher
+        function switchSubMateri(subId) {
+            const subs = ['pengertian', 'struktur', 'proses'];
+            subs.forEach(s => {
+                const button = document.getElementById(`sub-${s}`);
+                const content = document.getElementById(`materi-${s}`);
+                if (s === subId) {
+                    button.className = "flex-1 py-2 text-xs font-semibold rounded-lg bg-slate-800 text-white transition-all";
+                    content.classList.remove('hidden');
+                } else {
+                    button.className = "flex-1 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        // DATA KUIS (5 Soal, 5 Opsi, 1 Kunci)
+        const questions = [
+            {
+                q: "Apa fungsi utama organel mitokondria di dalam sel?",
+                options: [
+                    { key: "A", text: "Tempat berlangsungnya proses sintesis protein secara efisien" },
+                    { key: "B", text: "Menghasilkan energi kimia dalam bentuk ATP melalui respirasi sel" },
+                    { key: "C", text: "Mencerna zat sisa metabolisme berbahaya dan sel rusak" },
+                    { key: "D", text: "Menyimpan seluruh cadangan makanan penting dan air bagi sel" },
+                    { key: "E", text: "Mengatur dan memimpin proses pembelahan sel eukariotik" }
+                ],
+                correct: "B",
+                explain: "Mitokondria disebut 'The Powerhouse of the Cell' karena fungsi utamanya dalam konversi glukosa menjadi energi siap pakai seluler (ATP) lewat respirasi aerob."
+            },
+            {
+                q: "Struktur lipatan-lipatan pada membran dalam mitokondria yang berfungsi memperluas bidang permukaan respirasi disebut...",
+                options: [
+                    { key: "A", text: "Matriks" },
+                    { key: "B", text: "Stroma" },
+                    { key: "C", text: "Grana" },
+                    { key: "D", text: "Krista" },
+                    { key: "E", text: "Sisternae" }
+                ],
+                correct: "D",
+                explain: "Krista adalah struktur berlipat pada bagian membran dalam mitokondria untuk menambah luas permukaan guna mengoptimalkan transpor elektron."
+            },
+            {
+                q: "Tahapan respirasi seluler yang berlangsung secara spesifik di dalam cairan kental matriks mitokondria adalah...",
+                options: [
+                    { key: "A", text: "Glikolisis" },
+                    { key: "B", text: "Rantai Transpor Elektron" },
+                    { key: "C", text: "Siklus Krebs (Asam Sitrat) & Dekarboksilasi Oksidatif" },
+                    { key: "D", text: "Fermentasi asam laktat" },
+                    { key: "E", text: "Fotofosforilasi Siklik" }
+                ],
+                correct: "C",
+                explain: "Siklus Krebs dan Dekarboksilasi Oksidatif (DO) berlangsung di matriks mitokondria, sedangkan transpor elektron bertempat di krista."
+            },
+            {
+                q: "Berdasarkan pemenuhan energinya, sel manakah di bawah ini yang dipastikan memiliki densitas mitokondria terbanyak?",
+                options: [
+                    { key: "A", text: "Sel epitel kulit pelindung luar" },
+                    { key: "B", text: "Sel tulang kering penyangga tubuh" },
+                    { key: "C", text: "Sel parenkim penimbun makanan" },
+                    { key: "D", text: "Sel darah merah pengangkut oksigen" },
+                    { key: "E", text: "Sel otot jantung pemompa darah konstan" }
+                ],
+                correct: "E",
+                explain: "Sel otot jantung bekerja secara kontinu tanpa henti seumur hidup sehingga menuntut suplai energi (ATP) yang sangat tinggi, membuatnya kaya akan mitokondria."
+            },
+            {
+                q: "DNA Mitokondria (mtDNA) diwariskan seutuhnya secara maternal (garis ibu). Alasan biologi yang melandasi kebenaran fakta ini adalah...",
+                options: [
+                    { key: "A", text: "Seluruh organel zigot berasal dari sitoplasma sel telur (ovum)" },
+                    { key: "B", text: "Sel sperma jantan sama sekali tidak mempunyai mitokondria" },
+                    { key: "C", text: "mtDNA ayah cepat bermutasi saat bertemu sel telur" },
+                    { key: "D", text: "Mitokondria maternal memiliki sifat imun yang menolak sperma" },
+                    { key: "E", text: "Inti sperma jantan menghancurkan mitokondria milik sendiri" }
+                ],
+                correct: "A",
+                explain: "Saat pembuahan, sel sperma hanya menyumbangkan materi genetik di dalam kepalanya, sementara seluruh sitoplasma beserta organel pendukung zigot disuplai oleh sel telur ibu."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let selectedAnswers = {}; // Menyimpan jawaban terpilih user
+
+        // Inisialisasi tampilan kuis
+        function loadQuestion() {
+            const questionData = questions[currentQuestionIndex];
+            
+            // Pertanyaan & Progres
+            document.getElementById('quiz-question').innerText = `${currentQuestionIndex + 1}. ${questionData.q}`;
+            document.getElementById('quiz-progress-text').innerText = `Soal ${currentQuestionIndex + 1} dari ${questions.length}`;
+            
+            const progressPercent = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+
+            // Opsi Jawaban
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            questionData.options.forEach(opt => {
+                const isSelected = selectedAnswers[currentQuestionIndex] === opt.key;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3.5 rounded-xl border transition-all duration-200 flex items-center gap-3 ${
+                    isSelected 
+                    ? 'bg-bio-500/10 border-bio-500 text-white' 
+                    : 'bg-slate-950/30 border-slate-800 text-slate-300 hover:bg-slate-800/40 hover:border-slate-700'
+                }`;
+                btn.onclick = () => selectOption(opt.key);
+
+                // Lingkaran Tombol Huruf (A-E)
+                const badge = document.createElement('span');
+                badge.className = `w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs shrink-0 transition-colors ${
+                    isSelected 
+                    ? 'bg-bio-500 text-white' 
+                    : 'bg-slate-800 text-slate-400'
+                }`;
+                badge.innerText = opt.key;
+
+                // Teks Opsi
+                const text = document.createElement('span');
+                text.className = "text-xs sm:text-sm";
+                text.innerText = opt.text;
+
+                btn.appendChild(badge);
+                btn.appendChild(text);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Atur tombol 'Sebelumnya' & 'Lanjut'
+            const btnPrev = document.getElementById('btn-prev');
+            btnPrev.disabled = currentQuestionIndex === 0;
+
+            const btnNext = document.getElementById('btn-next');
+            if (currentQuestionIndex === questions.length - 1) {
+                btnNext.innerHTML = '<span>Kirim Hasil</span> <i class="fa-solid fa-square-check"></i>';
+                btnNext.className = "px-6 py-2.5 text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500 rounded-xl transition-all shadow-lg shadow-emerald-500/10 flex items-center gap-2";
+            } else {
+                btnNext.innerHTML = '<span>Lanjut</span> <i class="fa-solid fa-arrow-right"></i>';
+                btnNext.className = "px-6 py-2.5 text-xs font-bold bg-bio-500 text-white hover:bg-bio-600 rounded-xl transition-all shadow-lg shadow-bio-500/10 flex items-center gap-2";
+            }
+        }
+
+        function selectOption(key) {
+            selectedAnswers[currentQuestionIndex] = key;
+            loadQuestion(); // Refresh visual terpilh
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                // Pastikan soal sudah dijawab sebelum melanjutkan (Opsional tapi baik)
+                if (!selectedAnswers[currentQuestionIndex]) {
+                    alert("Silakan pilih salah satu opsi jawaban sebelum melangkah ke soal berikutnya!");
+                    return;
+                }
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Di soal terakhir, kirim hasil
+                if (!selectedAnswers[currentQuestionIndex]) {
+                    alert("Silakan pilih opsi jawaban untuk soal terakhir ini!");
+                    return;
+                }
+                submitQuiz();
+            }
+        }
+
+        // Hitung nilai dan tampilkan hasil kuis
+        function submitQuiz() {
+            let correctCount = 0;
+            questions.forEach((q, index) => {
+                if (selectedAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const score = Math.round((correctCount / questions.length) * 100);
+            
+            // Atur UI hasil kuis
+            document.getElementById('quiz-playable').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+            document.getElementById('score-display').innerText = score;
+
+            // Berikan feedback dinamis berdasarkan nilai
+            let feedback = "";
+            if (score === 100) feedback = "Sempurna! Anda menguasai organel mitokondria secara menyeluruh.";
+            else if (score >= 80) feedback = "Sangat bagus! Anda memahami struktur & metabolisme respirasi dengan baik.";
+            else if (score >= 60) feedback = "Cukup baik. Silakan pelajari kembali struktur membran dan kuis ini.";
+            else feedback = "Ayo terus mencoba! Cobalah mengamati model 3D di sisi kanan untuk memperdalam pemahaman.";
+            
+            document.getElementById('result-feedback').innerText = feedback;
+
+            // Buat Review List Jawaban
+            const reviewContainer = document.getElementById('quiz-review');
+            reviewContainer.innerHTML = '<h4 class="text-xs font-bold text-slate-400 mb-2 uppercase tracking-wider border-b border-slate-800 pb-1">Review Hasil Evaluasi:</h4>';
+
+            questions.forEach((q, index) => {
+                const userAns = selectedAnswers[index];
+                const isCorrect = userAns === q.correct;
+
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-xl text-xs space-y-1.5 ${isCorrect ? 'bg-bio-500/10 border border-bio-500/20' : 'bg-red-500/10 border border-red-500/20'}`;
+                
+                item.innerHTML = `
+                    <p class="font-bold text-slate-200">${index + 1}. ${q.q}</p>
+                    <p class="text-[11px] text-slate-400">
+                        Jawaban Anda: <strong class="${isCorrect ? 'text-bio-500' : 'text-red-400'}">${userAns}</strong> 
+                        ${isCorrect ? '<span class="text-bio-500 font-semibold">(Benar)</span>' : `• Jawaban Benar: <strong class="text-bio-500">${q.correct}</strong>`}
+                    </p>
+                    <p class="text-[10px] text-slate-300 italic bg-slate-900/60 p-2 rounded-lg leading-normal">
+                        <strong>Keterangan:</strong> ${q.explain}
+                    </p>
+                `;
+                reviewContainer.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            selectedAnswers = {};
+            currentQuestionIndex = 0;
+            document.getElementById('quiz-playable').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Inisialisasi program pada halaman pertama kali dimuat
+        window.onload = function() {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
